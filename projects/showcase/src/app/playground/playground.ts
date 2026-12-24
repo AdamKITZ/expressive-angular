@@ -2,6 +2,7 @@ import {
   ExpBottomSheet,
   ExpButton,
   ExpButtonGroup,
+  ExpChipSet,
   ExpCircularProgress,
   ExpIconButton,
   ExpLinearProgress,
@@ -9,6 +10,7 @@ import {
   ExpMenuGroup,
   ExpModalNavigationRail,
   ExpModalSideSheet,
+  ExpPersonChip,
   ExpRangeSlider,
   ExpSearch,
   ExpSlider,
@@ -44,6 +46,12 @@ interface Destination {
   label: string;
 }
 
+interface Person {
+  name: string;
+  selected: WritableSignal<boolean>;
+  locked?: boolean;
+}
+
 @Component({
   selector: 'app-playground',
   imports: [
@@ -54,6 +62,8 @@ interface Destination {
     ExpButton,
     ExpIconButton,
     ExpButtonGroup,
+    ExpChipSet,
+    ExpPersonChip,
     ExpCircularProgress,
     ExpLinearProgress,
     ExpLoadingIndicator,
@@ -123,6 +133,13 @@ export class Playground {
   );
   protected readonly disabled: WritableSignal<boolean> = signal(false);
   protected readonly formats: WritableSignal<Record<string, boolean>> = signal({ bold: true, italic: false });
+  protected readonly people: readonly Person[] = [
+    { name: 'Ada', selected: signal(true) },
+    { name: 'Grace', selected: signal(false), locked: true },
+    { name: 'Linus', selected: signal(true), locked: true },
+    { name: 'Bartholomew Featherstonehaugh', selected: signal(false), locked: true },
+    { name: 'Margaret', selected: signal(false) },
+  ];
   protected readonly range: WritableSignal<unknown> = signal('week');
   protected readonly size: WritableSignal<unknown> = signal('m');
   protected readonly progress: WritableSignal<number> = signal(40);

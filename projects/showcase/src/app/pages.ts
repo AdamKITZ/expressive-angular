@@ -20,6 +20,7 @@ export const PAGES: readonly Page[] = [
       { title: 'Split button', id: 'split-button' },
       { title: 'Toggle button', id: 'toggle-button' },
       { title: 'Button group', id: 'button-group' },
+      { title: 'Person chips', id: 'person-chips' },
       { title: 'Toolbars', id: 'toolbars' },
     ],
   },

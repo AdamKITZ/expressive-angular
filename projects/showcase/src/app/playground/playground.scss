@@ -23,6 +23,14 @@ h2 {
   gap: 8px;
 }
 
+.initial {
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-label-medium);
+  line-height: 24px;
+  text-align: center;
+}
+
 .hint {
   margin: 8px 0 16px;
   color: var(--mat-sys-on-surface-variant);

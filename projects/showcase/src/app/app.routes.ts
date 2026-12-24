@@ -75,6 +75,10 @@ export const routes: Routes = [
     loadComponent: () => import('./reference/navigation-rail').then((m) => m.NavigationRailReference),
   },
   {
+    path: 'reference/person-chip',
+    loadComponent: () => import('./reference/person-chip').then((m) => m.PersonChipReference),
+  },
+  {
     path: 'reference/range-slider',
     loadComponent: () => import('./reference/range-slider').then((m) => m.RangeSliderReference),
   },

@@ -24,6 +24,7 @@ html {
   @include exp.button;
   @include exp.button-group;
   @include exp.split-button;
+  @include exp.person-chip; // exp-chip-set and expPersonChip
   @include exp.floating-toolbar;
   @include exp.docked-toolbar;
   @include exp.segmented-list; // children of .exp-segmented-list become Compose's segmented list items
@@ -50,6 +51,14 @@ The buttons are directives on Angular Material's, so focus, ripple and touch tar
   <button matButton="tonal" expButton value="month">Monthly</button>
   <button matButton="tonal" expButton value="year">Yearly</button>
 </exp-button-group>
+
+<exp-chip-set aria-label="Players">
+  @for (player of players(); track player.id) {
+  <button expPersonChip [(selected)]="player.plays">
+    <img expChipAvatar alt="" [src]="player.photo" /> {{ player.name }}
+  </button>
+  }
+</exp-chip-set>
 
 <exp-split-button size="m">
   <button matButton="filled"><mat-icon>edit</mat-icon> Edit</button>
@@ -113,7 +122,7 @@ The buttons are directives on Angular Material's, so focus, ripple and touch tar
 </div>
 ```
 
-Import `ExpIconButton`, `ExpButton`, `ExpButtonGroup`, `ExpSplitButton`, `ExpFloatingToolbar`, `ExpToolbarFab`, `ExpDockedToolbar`,
+Import `ExpIconButton`, `ExpButton`, `ExpButtonGroup`, `ExpChipSet`, `ExpPersonChip`, `ExpSplitButton`, `ExpFloatingToolbar`, `ExpToolbarFab`, `ExpDockedToolbar`,
 `ExpLoadingIndicator`, `ExpMenuGroup`, `ExpLinearProgress`, `ExpCircularProgress`, `ExpSlider` and `ExpRangeSlider` from `@adam01230/expressive-angular`.
 An icon button's `appearance` is `standard`, `filled`, `tonal` or `outlined`; `size` runs from `xs` to `xl`, `width` is
 `narrow`, `uniform` or `wide`, and `shape` is `round` or `square`. `[morph]="false"` keeps a toggle's shape when it is
@@ -136,6 +145,9 @@ items into `exp-menu-group`s to split a menu into separate groups, each with an 
 `exp-menu-item-selected` marks the selected item; set `role` and `aria-checked` yourself. A trailing icon or shortcut
 goes into a `.exp-menu-item-trailing` span after the label. `--exp-menu-container` changes the menu colour.
 A button group also takes `[formControl]` or `formControlName` in place of `[(value)]`. With `deselectable`, a click on the selected button clears the value to null.
+A person chip is a toggle button for one of several people (Compose's `InputChip` with an avatar): bind `[(selected)]`,
+mark the picture or initials with `expChipAvatar`, which the 24px circle crops and screen readers skip, and write the
+name after it; it is cut off after about 20 characters. A `mat-icon`, such as a lock, goes to the end of the chip.
 Every child of `.exp-segmented-list` becomes a segmented list item: 2px apart, small corners, large outer corners on the
 first and last. Lay out the item's content yourself; the list sets its shape, padding, height and colours.
 `--exp-segmented-list-container` changes the items' Surface colour, for a list that sits on a Surface page.
