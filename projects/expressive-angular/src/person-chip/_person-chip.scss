@@ -1,0 +1,151 @@
+// Values from Compose InputChip with an avatar and `InputChipDefaults.shapes()` (InputChipTokens, ChipsTokens) in
+// material3 1.6.0-alpha03: the version pinned in tools/tokens/generate.ts has no pressed shape for chips and wider
+// spacing. The unselected shape is full instead of ChipsTokens' medium, because m3.material.io keeps people chips
+// fully rounded in both states.
+// Expects the `tokens` mixin and an Angular Material M3 theme on an ancestor.
+@mixin person-chip {
+  .exp-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .exp-person-chip {
+    --exp-person-chip-container: transparent;
+    --exp-person-chip-content: var(--mat-sys-on-surface-variant);
+    --exp-person-chip-outline: var(--mat-sys-outline-variant);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: 32px;
+    margin: 0;
+    // 4px before the avatar and 12px after the label, less the outline, which Compose draws inside the container.
+    padding: 0 11px 0 3px;
+    border: 1px solid var(--exp-person-chip-outline);
+    // Half the height rather than corner-full, for the reason given in the `button` mixin.
+    border-radius: 16px;
+    background-color: color-mix(
+      in srgb,
+      var(--exp-person-chip-content) var(--exp-person-chip-state, 0%),
+      var(--exp-person-chip-container)
+    );
+    color: var(--exp-person-chip-content);
+    font: var(--mat-sys-label-large);
+    letter-spacing: var(--mat-sys-label-large-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      border-radius var(--exp-motion-fast-spatial-duration) var(--exp-motion-fast-spatial),
+      border-color var(--exp-motion-fast-effects-duration) var(--exp-motion-fast-effects),
+      background-color var(--exp-motion-fast-effects-duration) var(--exp-motion-fast-effects),
+      color var(--exp-motion-fast-effects-duration) var(--exp-motion-fast-effects);
+
+    // The 48px touch target.
+    &::after {
+      position: absolute;
+      inset: -9px 0;
+      content: '';
+    }
+
+    &:has(> .mat-icon) {
+      padding-inline-end: 7px;
+    }
+
+    > .mat-icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+
+    &[aria-pressed='true'] {
+      --exp-person-chip-container: var(--mat-sys-secondary-container);
+      --exp-person-chip-content: var(--mat-sys-on-secondary-container);
+      --exp-person-chip-outline: transparent;
+    }
+
+    &:hover {
+      --exp-person-chip-state: calc(var(--mat-sys-hover-state-layer-opacity) * 100%);
+    }
+
+    &:focus-visible {
+      --exp-person-chip-state: calc(var(--mat-sys-focus-state-layer-opacity) * 100%);
+
+      outline: 3px solid var(--mat-sys-secondary);
+      outline-offset: 2px;
+    }
+
+    &:active {
+      --exp-person-chip-state: calc(var(--mat-sys-pressed-state-layer-opacity) * 100%);
+
+      border-radius: var(--exp-corner-small);
+    }
+
+    &:disabled {
+      --exp-person-chip-container: transparent;
+      --exp-person-chip-content: color-mix(in srgb, var(--mat-sys-on-surface) 38%, transparent);
+      --exp-person-chip-outline: color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent);
+      --exp-person-chip-state: 0%;
+
+      border-radius: 16px;
+      cursor: default;
+
+      &[aria-pressed='true'] {
+        --exp-person-chip-container: color-mix(in srgb, var(--mat-sys-on-surface) 12%, transparent);
+        --exp-person-chip-outline: transparent;
+      }
+
+      .exp-person-chip-avatar {
+        opacity: 0.38;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    // Forced colours drop the container and show the transparent outline, so nothing else would mark a selected chip.
+    @media (forced-colors: active) {
+      &[aria-pressed='true'] {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+
+        &:disabled {
+          border-color: GrayText;
+          background: GrayText;
+          color: Canvas;
+        }
+      }
+    }
+  }
+
+  .exp-person-chip .exp-person-chip-avatar {
+    display: grid;
+    flex: none;
+    grid-template: 100% / 100%;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    border-radius: 50%;
+
+    > * {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // m3.material.io asks for labels of at most about 20 characters.
+  .exp-person-chip-label {
+    max-width: 20ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -26,3 +26,7 @@ The Android Open Source Project, licensed under the Apache License, Version 2.0.
 
 projects/expressive-angular/shape/src/morph.ts is a port of Morph's matching from androidx.graphics.shapes 1.0.1.
 Copyright The Android Open Source Project, licensed under the Apache License, Version 2.0.
+
+projects/expressive-angular/src/person-chip/_person-chip.scss takes its values from the InputChip of Jetpack Compose
+Material3 1.6.0-alpha03 (androidx.compose.material3). Copyright The Android Open Source Project, licensed under the
+Apache License, Version 2.0.

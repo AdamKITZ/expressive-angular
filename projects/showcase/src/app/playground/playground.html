@@ -59,6 +59,22 @@
       <p class="hint">Connected. Selected: {{ size() }}.</p>
     </section>
 
+    <section id="person-chips">
+      <h2>Person chips</h2>
+      <exp-chip-set aria-label="Players">
+        @for (person of people; track person.name) {
+          <button expPersonChip [(selected)]="person.selected" [disabled]="disabled()">
+            <span expChipAvatar class="initial">{{ person.name[0] }}</span>
+            {{ person.name }}
+            @if (person.locked) {
+              <mat-icon aria-hidden="false" aria-label="locked">lock</mat-icon>
+            }
+          </button>
+        }
+      </exp-chip-set>
+      <p class="hint">Any number can be selected. Hold a chip to see its corners get squarer.</p>
+    </section>
+
     <section id="toolbars">
       <h2>Toolbars</h2>
       <app-toolbar-demo [disabled]="disabled()" />

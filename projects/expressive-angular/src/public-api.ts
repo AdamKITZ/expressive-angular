@@ -10,6 +10,8 @@ export { ExpLinearProgress } from './linear-progress/linear-progress';
 export { ExpLoadingIndicator } from './loading-indicator/loading-indicator';
 export { ExpMenuGroup } from './menu/menu-group';
 export { ExpModalNavigationRail } from './modal-navigation-rail/modal-navigation-rail';
+export { ExpChipSet } from './person-chip/chip-set';
+export { ExpPersonChip } from './person-chip/person-chip';
 export { ExpSearch } from './search/search';
 export { ExpModalSideSheet } from './side-sheet/modal-side-sheet';
 export { ExpRangeSlider } from './slider/range-slider';
